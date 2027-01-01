@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "zircon:models/weapon/flame.obj",
+  "flip_v": true,
+  "emissive_ambient": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "zircon:block/flame"
+  }
+}

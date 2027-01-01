@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "zircon"
+version = "1.0.0"
+displayName = "Zircon"
+description = "3M22 Zircon hypersonic cruise missile: launcher, target designator, staged flight and heavy blast."
+
+[[dependencies.zircon]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.zircon]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

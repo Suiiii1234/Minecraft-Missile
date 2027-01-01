@@ -1,0 +1,32 @@
+{
+  "launch": {
+    "subtitle": "subtitles.zircon.launch",
+    "sounds": [
+      "zircon:launch"
+    ]
+  },
+  "cruise": {
+    "subtitle": "subtitles.zircon.cruise",
+    "sounds": [
+      "zircon:cruise"
+    ]
+  },
+  "dive": {
+    "subtitle": "subtitles.zircon.dive",
+    "sounds": [
+      "zircon:dive"
+    ]
+  },
+  "explosion": {
+    "subtitle": "subtitles.zircon.explosion",
+    "sounds": [
+      "zircon:explosion"
+    ]
+  },
+  "sonic_boom": {
+    "subtitle": "subtitles.zircon.sonic_boom",
+    "sounds": [
+      "zircon:sonic_boom"
+    ]
+  }
+}

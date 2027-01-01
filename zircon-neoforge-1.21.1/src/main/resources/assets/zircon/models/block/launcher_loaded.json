@@ -1,0 +1,11 @@
+{
+  "loader": "neoforge:obj",
+  "model": "zircon:models/weapon/launcher_loaded.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "zircon:block/launcher"
+  },
+  "ambientocclusion": false
+}

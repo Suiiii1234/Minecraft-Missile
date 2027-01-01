@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "loaded=true": {
+      "model": "zircon:block/launcher_loaded"
+    },
+    "loaded=false": {
+      "model": "zircon:block/launcher_empty"
+    }
+  }
+}
