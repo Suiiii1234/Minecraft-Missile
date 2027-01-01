@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "realmissiles",
+  "version": "${version}",
+  "name": "Real Missiles",
+  "description": "Missiles modelled on real ones, fully editable in a config file.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.realmissiles.RealMissiles"],
+    "client": ["com.example.realmissiles.client.RealMissilesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
