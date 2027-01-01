@@ -25,7 +25,7 @@ public final class ZirconConfig {
                 .define("autoDeploy", true);
         RELOAD_SECONDS = b.comment("Seconds until a fired launcher reloads itself, 0 = only by hand")
                 .defineInRange("reloadSeconds", 5, 0, 600);
-        INCOMING_EXPLOSION = b.comment("With the Incoming mod installed, use its cruise missile explosion")
+        INCOMING_EXPLOSION = b.comment("With the Incoming mod installed, also set off its cruise missile explosion")
                 .define("incomingExplosion", true);
         SPEC = b.build();
     }

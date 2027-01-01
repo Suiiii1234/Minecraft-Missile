@@ -6,6 +6,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -108,6 +110,19 @@ public final class ZirconGameTests {
             helper.assertTrue(launcher.equals(Designation.linked(designator)), "placed a second launcher");
             helper.succeed();
         });
+    }
+
+    /** The warhead itself must dig into the ground and hurt what stands nearby. */
+    @GameTest(template = "empty", batch = "warhead", skyAccess = true)
+    public static void warheadCratersAndHurts(GameTestHelper helper) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(8, 2, 8))) {
+            helper.setBlock(p, Blocks.DIRT);
+        }
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(7, 3, 4));
+        Warhead.detonate(helper.getLevel(), null, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 3, 4))));
+        helper.assertTrue(!helper.getBlockState(new BlockPos(4, 2, 4)).is(Blocks.DIRT), "no crater");
+        helper.assertTrue(!cow.isAlive() || cow.getHealth() < cow.getMaxHealth(), "cow not hurt");
+        helper.succeed();
     }
 
     private ZirconGameTests() {

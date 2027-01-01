@@ -14,10 +14,9 @@ public final class Warhead {
     }
 
     public static void detonate(ServerLevel level, Entity source, Vec3 at) {
-        if (ZirconConfig.INCOMING_EXPLOSION.get() && ZirconConfig.DESTROY_BLOCKS.get()
-                && IncomingBridge.detonate(level, source, at)) {
-            return;
-        }
+        // Incoming adds its show (and whatever damage it does) on top. The crater and damage below never depend on it.
+        boolean incoming = ZirconConfig.INCOMING_EXPLOSION.get() && ZirconConfig.DESTROY_BLOCKS.get()
+                && IncomingBridge.detonate(level, source, at);
         int power = ZirconConfig.BLAST_RADIUS.get();
         Level.ExplosionInteraction mode = ZirconConfig.DESTROY_BLOCKS.get()
                 ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE;
@@ -27,6 +26,9 @@ public final class Warhead {
             double angle = Math.PI * 2 * i / 6;
             level.explode(source, at.x + Math.cos(angle) * power * 0.6, at.y + 0.5, at.z + Math.sin(angle) * power * 0.6,
                     power * 0.5f, false, mode);
+        }
+        if (incoming) {
+            return;
         }
         burst(level, ParticleTypes.FLASH, at, 6, 3, 0);
         burst(level, ParticleTypes.EXPLOSION_EMITTER, at, 12, power * 0.4, 0);

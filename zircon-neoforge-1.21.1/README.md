@@ -17,7 +17,8 @@ Flight: vertical boost, booster separation, high scramjet cruise, steep dive.
 
 ## Explosion
 With [Incoming](https://www.curseforge.com/minecraft/mc-mods/incoming) 3.14.2 or newer installed, the warhead
-uses Incoming's cruise missile explosion. Without it, a simpler built-in blast is used.
+also sets off Incoming's cruise missile explosion for the visuals and sound. Zircon always makes its own
+crater and damage.
 
 ## Config
 `<world>/serverconfig/zircon-server.toml`: `cruiseSpeed`, `blastRadius`, `minRange`, `maxRange`, `destroyBlocks`,
