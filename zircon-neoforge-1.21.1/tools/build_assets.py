@@ -456,14 +456,16 @@ lang('en_us', {
     'entity.zircon.zircon_missile': '3M22 Zircon',
     'itemGroup.zircon': 'Zircon',
     'zircon.tip.missile': 'Right-click a Zircon Launcher to load it',
-    'zircon.tip.designator': 'Sneak + use a launcher to link it, then use on a target to fire',
+    'zircon.tip.designator': 'Use on a target to fire. Sneak + use a launcher to fire from that one',
     'zircon.tip.linked': 'Linked launcher: %s %s %s',
     'zircon.msg.linked': 'Launcher linked',
     'zircon.msg.loaded': 'Zircon loaded',
     'zircon.msg.already_loaded': 'The launcher is already loaded',
     'zircon.msg.status_loaded': 'Launcher ready',
-    'zircon.msg.status_empty': 'Launcher empty: use a Zircon Missile on it',
+    'zircon.msg.status_empty': 'Launcher reloading (a Zircon Missile loads it at once)',
     'zircon.msg.no_link': 'No launcher linked: sneak + use the designator on one',
+    'zircon.msg.reloading': 'Launcher reloading',
+    'zircon.msg.no_room': 'No open ground beside you for a launcher',
     'zircon.msg.gone': 'The linked launcher is not there any more (or is in another dimension)',
     'zircon.msg.empty': 'The linked launcher is empty',
     'zircon.msg.no_target': 'No target within %s blocks',
@@ -487,7 +489,9 @@ write_json(D + '/recipe/designator.json', {
 write_json(D + '/loot_table/blocks/zircon_launcher.json', {
     'type': 'minecraft:block',
     'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'zircon:zircon_launcher'}],
-               'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+               'conditions': [{'condition': 'minecraft:survives_explosion'},
+                              {'condition': 'minecraft:block_state_property', 'block': 'zircon:zircon_launcher',
+                               'properties': {'summoned': 'false'}}]}]})
 
 
 def empty_structure(path, sx, sy, sz):

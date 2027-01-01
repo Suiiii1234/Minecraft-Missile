@@ -21,3 +21,11 @@ type = "required"
 versionRange = "[1.21.1]"
 ordering = "NONE"
 side = "BOTH"
+
+# Optional: when installed, its cruise missile explosion is used for the Zircon warhead.
+[[dependencies.zircon]]
+modId = "incoming"
+type = "optional"
+versionRange = "[3.14.2,)"
+ordering = "AFTER"
+side = "BOTH"

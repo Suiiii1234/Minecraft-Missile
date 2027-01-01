@@ -166,6 +166,7 @@ public class ZirconEntity extends Entity implements IEntityWithComplexSpawn {
     }
 
     private void detonate(ServerLevel level, Vec3 at) {
+        setDeltaMovement(path().direction(path().distanceAt(age)).scale(cruiseSpeed));   // the warhead's axis
         discard();
         Warhead.detonate(level, this, at);
     }

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public final class Launching {
-    private static final int CLEARANCE = 40;
+    static final int CLEARANCE = 40;
 
     private Launching() {
     }
@@ -48,6 +48,7 @@ public final class Launching {
         }
         missile.holdLaunchChunks(level);
         level.setBlockAndUpdate(launcher, state.setValue(LauncherBlock.LOADED, false));
+        Zircon.LAUNCHER.get().scheduleReload(level, launcher);
         level.playSound(null, launcher, Zircon.LAUNCH_SOUND.get(), SoundSource.BLOCKS, 12f, 1f);
         return null;
     }

@@ -14,6 +14,10 @@ public final class Warhead {
     }
 
     public static void detonate(ServerLevel level, Entity source, Vec3 at) {
+        if (ZirconConfig.INCOMING_EXPLOSION.get() && ZirconConfig.DESTROY_BLOCKS.get()
+                && IncomingBridge.detonate(level, source, at)) {
+            return;
+        }
         int power = ZirconConfig.BLAST_RADIUS.get();
         Level.ExplosionInteraction mode = ZirconConfig.DESTROY_BLOCKS.get()
                 ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE;

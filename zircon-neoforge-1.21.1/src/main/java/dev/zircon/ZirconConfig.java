@@ -10,6 +10,9 @@ public final class ZirconConfig {
     public static final ModConfigSpec.IntValue MIN_RANGE;
     public static final ModConfigSpec.IntValue MAX_RANGE;
     public static final ModConfigSpec.BooleanValue DESTROY_BLOCKS;
+    public static final ModConfigSpec.BooleanValue AUTO_DEPLOY;
+    public static final ModConfigSpec.IntValue RELOAD_SECONDS;
+    public static final ModConfigSpec.BooleanValue INCOMING_EXPLOSION;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -18,6 +21,12 @@ public final class ZirconConfig {
         MIN_RANGE = b.comment("Closest target, blocks from the launcher").defineInRange("minRange", 48, 16, 256);
         MAX_RANGE = b.comment("Farthest target, blocks").defineInRange("maxRange", 2000, 128, 20000);
         DESTROY_BLOCKS = b.comment("Whether the warhead breaks blocks").define("destroyBlocks", true);
+        AUTO_DEPLOY = b.comment("The designator places a launcher beside the player when none is linked")
+                .define("autoDeploy", true);
+        RELOAD_SECONDS = b.comment("Seconds until a fired launcher reloads itself, 0 = only by hand")
+                .defineInRange("reloadSeconds", 5, 0, 600);
+        INCOMING_EXPLOSION = b.comment("With the Incoming mod installed, use its cruise missile explosion")
+                .define("incomingExplosion", true);
         SPEC = b.build();
     }
 

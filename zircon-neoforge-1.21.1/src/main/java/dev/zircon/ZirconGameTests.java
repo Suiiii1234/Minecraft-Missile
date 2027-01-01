@@ -4,6 +4,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -21,11 +26,9 @@ public final class ZirconGameTests {
         return helper.absolutePos(LAUNCHER);
     }
 
-    private static void expect(GameTestHelper helper, Component error, String key) {
-        String got = error == null ? "launched" : error.getString();
-        helper.assertTrue(error != null && error.equals(Component.translatable(key, error.getContents() instanceof
-                net.minecraft.network.chat.contents.TranslatableContents c ? c.getArgs() : new Object[0])),
-                "expected " + key + ", got " + got);
+    private static void expect(GameTestHelper helper, Component message, String key) {
+        helper.assertTrue(message != null && message.getContents() instanceof TranslatableContents c
+                && c.getKey().equals(key), "expected " + key + ", got " + (message == null ? "null" : message.getString()));
     }
 
     @GameTest(template = "empty", batch = "refusals", skyAccess = true)
@@ -73,6 +76,37 @@ public final class ZirconGameTests {
             helper.assertTrue(error == null, "did not launch: " + (error == null ? "" : error.getString()));
             helper.succeedWhen(() -> helper.assertTrue(
                     !helper.getLevel().getBlockState(target).is(Blocks.GOLD_BLOCK), "target still standing"));
+        });
+    }
+
+    /** No launcher linked: one appears beside the player, fires, reloads and fires again from the same spot. */
+    @GameTest(template = "empty", batch = "deploy", skyAccess = true, timeoutTicks = 1200)
+    public static void designatorDeploysAndReloads(GameTestHelper helper) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(8, 0, 8))) {
+            helper.setBlock(p, Blocks.STONE);
+        }
+        ServerLevel level = helper.getLevel();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Vec3 stand = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 1, 4)));
+        player.moveTo(stand.x, stand.y, stand.z, 0, 0);
+        ItemStack designator = new ItemStack(Zircon.DESIGNATOR.get());
+        Vec3 target = stand.add(0, 0, 150);
+
+        expect(helper, Designation.strike(level, player, designator, stand.add(20, 0, 0)), "zircon.msg.too_close");
+        helper.assertTrue(Designation.linked(designator) == null, "placed a launcher for a refused shot");
+
+        expect(helper, Designation.strike(level, player, designator, target), "zircon.msg.launched");
+        BlockPos launcher = Designation.linked(designator);
+        helper.assertTrue(launcher != null, "no launcher placed");
+        helper.assertTrue(level.getBlockState(launcher).getValue(LauncherBlock.SUMMONED), "not marked as summoned");
+        helper.assertTrue(launcher.getCenter().distanceTo(stand) < 14, "launcher not beside the player");
+        expect(helper, Designation.strike(level, player, designator, target), "zircon.msg.reloading");
+
+        helper.runAfterDelay(130, () -> {
+            helper.assertTrue(level.getBlockState(launcher).getValue(LauncherBlock.LOADED), "did not reload");
+            expect(helper, Designation.strike(level, player, designator, target), "zircon.msg.launched");
+            helper.assertTrue(launcher.equals(Designation.linked(designator)), "placed a second launcher");
+            helper.succeed();
         });
     }
 
