@@ -60,6 +60,22 @@ public final class ZirconGameTests {
         });
     }
 
+    /** The launcher is thousands of blocks from anything that keeps chunks loaded. */
+    @GameTest(template = "empty", batch = "remote", skyAccess = true, timeoutTicks = 1200)
+    public static void firesFromAnUnloadedLauncher(GameTestHelper helper) {
+        BlockPos launcher = helper.absolutePos(LAUNCHER).offset(5000, 0, 0);
+        BlockPos target = launcher.offset(0, 0, 120);
+        helper.getLevel().setBlockAndUpdate(launcher,
+                Zircon.LAUNCHER.get().defaultBlockState().setValue(LauncherBlock.LOADED, true));
+        helper.getLevel().setBlockAndUpdate(target, Blocks.GOLD_BLOCK.defaultBlockState());
+        helper.runAfterDelay(100, () -> {   // let the chunk unload again
+            Component error = Launching.fire(helper.getLevel(), launcher, Vec3.atCenterOf(target));
+            helper.assertTrue(error == null, "did not launch: " + (error == null ? "" : error.getString()));
+            helper.succeedWhen(() -> helper.assertTrue(
+                    !helper.getLevel().getBlockState(target).is(Blocks.GOLD_BLOCK), "target still standing"));
+        });
+    }
+
     private ZirconGameTests() {
     }
 }

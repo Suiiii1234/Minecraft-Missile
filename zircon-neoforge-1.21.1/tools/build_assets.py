@@ -68,7 +68,7 @@ def paint(name, base, fin, z0, z1, bands=(), seams=(), label=None, ink='#222222'
 
 def paint_flame():
     w, h = 64, 128
-    t = np.linspace(0, 1, h)[:, None] * np.ones((1, w))          # 0 = top of the image = flame tip
+    t = np.linspace(1, 0, h)[:, None] * np.ones((1, w))          # top of the image = nozzle (t = 1)
     core = np.dstack([np.full_like(t, 255), 70 + 180 * t ** 1.5, 20 + 220 * t ** 4, 255 * np.clip(t * 1.4, 0, 1)])
     core[..., 3] *= 0.8 + 0.2 * np.sin(np.linspace(0, 12 * math.pi, w))[None, :]
     Image.fromarray(core.clip(0, 255).astype(np.uint8), 'RGBA').save(f'{TEX}/flame.png')

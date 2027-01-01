@@ -46,6 +46,7 @@ public final class Launching {
         if (!level.addFreshEntity(missile)) {
             return Component.translatable("zircon.msg.gone");
         }
+        missile.holdLaunchChunks(level);
         level.setBlockAndUpdate(launcher, state.setValue(LauncherBlock.LOADED, false));
         level.playSound(null, launcher, Zircon.LAUNCH_SOUND.get(), SoundSource.BLOCKS, 12f, 1f);
         return null;

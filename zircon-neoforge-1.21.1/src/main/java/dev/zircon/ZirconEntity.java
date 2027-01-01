@@ -52,6 +52,11 @@ public class ZirconEntity extends Entity implements IEntityWithComplexSpawn {
         setPos(path().position(0));
     }
 
+    /** Loads the chunks at the start of the flight, so a launcher far from every player still fires. */
+    public void holdLaunchChunks(ServerLevel level) {
+        keepLoaded(level, path(), 0);
+    }
+
     public Trajectory path() {
         if (path == null) {
             path = new Trajectory(launcherFloor, target, cruiseSpeed);
